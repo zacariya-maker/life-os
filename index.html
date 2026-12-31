@@ -1590,7 +1590,7 @@ i.now { background: var(--lamp); box-shadow: 0 0 .5rem rgba(var(--rgb), .9); }
 @media (max-width: 760px) { .habit-name .ed-b { white-space: normal !important; } .stagerow { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr) auto; } }
 /* узкий экран iPhone (в том числе «Увеличенный» вид, 320 точек) */
 @media (max-width: 760px) {
-  .dayring .rval { font-size: 3.9rem; }
+  .dayring .rval { font-size: 4.7rem; }
   .btn { white-space: normal; text-wrap: balance; line-height: 1.15; min-width: 0; }
   .item-title, .item-title > .ed-b, .sum-name, .goal-next, .goal-next * { white-space: normal; overflow: visible; }
 }
@@ -1599,7 +1599,7 @@ i.now { background: var(--lamp); box-shadow: 0 0 .5rem rgba(var(--rgb), .9); }
 /* на 320 точках всё сжимается вместе, как на обычном iPhone */
 @media (max-width: 374px) {
   html { font-size: calc(100vw / 25 * var(--ts, 1)) !important; }
-  .dayring { width: calc(100% - 8.6rem); } .dayring .rval { font-size: 3.9rem; } .rsub, .dayring.empty .rsub { font-size: 1rem; line-height: 1.2; }
+  .dayring { width: calc(100% - 8.6rem); } .dayring .rval { font-size: 4.7rem; } .rsub, .dayring.empty .rsub { font-size: 1rem; line-height: 1.2; }
   .mrow { --coin: 2.8rem; gap: .6rem; } .btn { padding-left: .8rem; padding-right: .8rem; }
 }
 .frow .item-open { flex: 0 0 2.75rem; }
@@ -1618,7 +1618,7 @@ button.hgrid { width: 100%; padding: 0; text-align: left; }
   .fhist .wbars { left: -.6rem; right: -.6rem; gap: 0; } .fhist .wbar { padding: 0 1.5px; }
   .lrow .water .sizes { gap: .25rem; } .lrow .water .icon-btn.small { width: 1.65rem; }
   /* крупный шрифт iPhone: круг держит свой размер, переключатели и заголовки переносятся */
-  .seg { flex-wrap: wrap; max-width: 100%; } .dayring .rval { font-size: calc(3.9rem / var(--ts, 1)); } .rsub { font-size: calc(1.05rem / var(--ts, 1)); } .dayring.empty .rsub { font-size: calc(1.2rem / var(--ts, 1)); }
+  .seg { flex-wrap: wrap; max-width: 100%; } .dayring .rval { font-size: calc(4.7rem / var(--ts, 1)); } .rsub { font-size: calc(1.05rem / var(--ts, 1)); } .dayring.empty .rsub { font-size: calc(1.2rem / var(--ts, 1)); }
   .goal-title, .goal-title * { -webkit-line-clamp: unset; } .faithview .head { flex-wrap: wrap; } .faithview .head .meta { white-space: normal; }
 }
 @media (max-width: 374px) { .rsub, .dayring.empty .rsub { font-size: calc(1rem / var(--ts, 1)); } }
