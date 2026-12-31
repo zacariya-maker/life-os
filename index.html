@@ -8738,7 +8738,7 @@ window.BODY={"front":{"chest":"M272.91 422.84c-18.95-17.19-22-57-12.64-78.79 5.5
     glass = WP.water.create(); glass.onlevel = countOn;
     el.date = h('p.date.fadein'); el.hi = h('h1.fadein');
     el.say = h('input', { id: 'say', type: 'text', 'aria-label': 'Type your day in one sentence', placeholder: 'Type your day in one sentence', autocomplete: 'off', enterkeyhint: 'done', dir: 'auto', maxlength: 1500, value: rd.text, oninput: function () { A.closePop(); read(); } });
-    el.mic = h('button.mic', { type: 'button', 'aria-label': 'Speak your day', 'aria-pressed': 'false', hidden: !SR, onclick: speak }, icon('mic'));
+    el.mic = h('button.mic', { type: 'button', 'aria-label': 'Speak your day', 'aria-pressed': 'false', hidden: !SR && !IOS, onclick: speak }, icon('mic'));
     el.ask = h('form.ask.glass.lens', { id: 'ask', 'data-blur': 3, onsubmit: submit }, el.say, el.mic, h('button.add', { type: 'submit', text: 'Add' }));
     el.note = h('div.note', { id: 'note', 'aria-live': 'polite' });
     el.planHead = h('div.head'); el.planBody = h('div.scroll', { 'data-sk': 'plan' });
@@ -8830,17 +8830,22 @@ window.BODY={"front":{"chest":"M272.91 422.84c-18.95-17.19-22-57-12.64-78.79 5.5
     WP.glass.fly(box, adds.slice(0, 12));
     celebrateIfReached(before);
   }
+  /* На iPhone распознавание в странице часто молчит после разрешения микрофона (ошибка WebKit 321436), поэтому там диктует клавиатура */
+  var IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), deaf = 0;
+  function hush() { var r = recog; clearTimeout(deaf); recog = null; el.mic.setAttribute('aria-pressed', 'false'); if (r) { r.onresult = r.onerror = r.onend = null; try { r.abort(); } catch (e) { } } }
+  function wait(ms, text) { clearTimeout(deaf); deaf = setTimeout(function () { hush(); if (text) say(text); }, ms); }
   function speak() {
-    if (recog) { recog.stop(); return; }
+    if (IOS) { el.say.focus(); say('Нажмите микрофон на клавиатуре iPhone и говорите. Потом нажмите «Добавить».'); return; }
+    if (recog) { recog.stop(); wait(1500); return; }
     try {
       recog = new SR(); recog.lang = 'ru-RU'; recog.interimResults = true;
-      recog.onresult = function (e) { var txt = '', i; for (i = 0; i < e.results.length; i++) txt += e.results[i][0].transcript; el.say.value = txt; read(); };
+      recog.onresult = function (e) { var txt = '', i; for (i = 0; i < e.results.length; i++) txt += e.results[i][0].transcript; el.say.value = txt; read(); wait(8000); };
       recog.onerror = function (e) {
         if (e.error === 'not-allowed' || e.error === 'service-not-allowed') say('The microphone is off for this page. Allow it from the icon beside the web address, or type instead.');
         else if (e.error !== 'aborted' && e.error !== 'no-speech') say('Could not hear that. Try typing it.');
       };
-      recog.onend = function () { recog = null; el.mic.setAttribute('aria-pressed', 'false'); el.say.focus(); };
-      recog.start(); el.mic.setAttribute('aria-pressed', 'true');
+      recog.onend = function () { clearTimeout(deaf); recog = null; el.mic.setAttribute('aria-pressed', 'false'); el.say.focus(); };
+      recog.start(); el.mic.setAttribute('aria-pressed', 'true'); wait(12000, 'Микрофон не отвечает. Напишите текстом или продиктуйте с клавиатуры.');
     } catch (err) { recog = null; el.mic.hidden = true; }
   }
 
