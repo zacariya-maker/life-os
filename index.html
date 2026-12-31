@@ -1588,6 +1588,23 @@ i.now { background: var(--lamp); box-shadow: 0 0 .5rem rgba(var(--rgb), .9); }
 @media (max-width: 760px) { .frow:has(.minb) { flex-wrap: wrap; } .frow:has(.minb) .ftext { flex: 1 1 calc(100% - 7rem); } .frow .minb { order: 9; margin: 0 0 .3rem 2.6rem; } .habit-main:has(.minb) { flex-wrap: wrap; } .habit-main:has(.minb) .habit-text { flex: 1 1 calc(100% - 9rem); min-width: 0; } .habit-main .minb { order: 9; margin-left: 3.4rem; } .habit-name { white-space: normal; } .stagerow select.field { padding-left: .7rem; padding-right: 1.4rem; background-position: right .45rem center; } }
 .sums { grid-template-columns: minmax(0, 1fr); } .sum, .sum ul, .sum li { min-width: 0; } .sum li .dim { white-space: nowrap; }
 @media (max-width: 760px) { .habit-name .ed-b { white-space: normal !important; } .stagerow { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr) auto; } }
+/* узкий экран iPhone (в том числе «Увеличенный» вид, 320 точек) */
+@media (max-width: 760px) {
+  .dayring .rval { font-size: 3.9rem; }
+  .btn { white-space: normal; text-wrap: balance; line-height: 1.15; min-width: 0; }
+  .item-title, .item-title > .ed-b, .sum-name, .goal-next, .goal-next * { white-space: normal; overflow: visible; }
+}
+@media (max-width: 400px) { .seg { max-width: 100%; } .seg button { padding-left: .45rem; padding-right: .45rem; } .set.heads { font-size: .82rem; } .food .ed-b, .steps .ed-b, li .ed-b { white-space: normal; } }
+@media (max-width: 440px) { .item:has(.minb):not(.frow) { flex-wrap: wrap; } .item:not(.frow) .minb { order: 9; margin: 0 0 .3rem 2.6rem; } .item:has(.minb):not(.frow) .item-title { flex: 1 1 calc(100% - 8rem); } }
+/* на 320 точках всё сжимается вместе, как на обычном iPhone */
+@media (max-width: 374px) {
+  html { font-size: calc(100vw / 25) !important; }
+  .dayring { width: calc(100% - 8.6rem); } .dayring .rval { font-size: 3.9rem; } .rsub, .dayring.empty .rsub { font-size: 1rem; line-height: 1.2; }
+  .mrow { --coin: 2.8rem; gap: .6rem; } .btn { padding-left: .8rem; padding-right: .8rem; }
+}
+.frow .item-open { flex: 0 0 2.75rem; }
+@media (max-width: 374px) { input, .field, .field.big { font-size: 16px !important; } }
+@media (max-width: 760px) { .item-title .ed-b, .ed.item-title .ed-b { white-space: normal !important; } .pop .btn.small, .sheet .btn.small { padding-left: .35rem; padding-right: .35rem; font-size: .92rem; } }
 </style>
 </head>
 <body>
